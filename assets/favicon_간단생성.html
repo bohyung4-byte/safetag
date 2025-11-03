@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Favicon 생성기</title>
+  <style>
+    body { font-family: Arial; padding: 20px; max-width: 800px; margin: 0 auto; }
+    .canvas { border: 2px solid #ccc; margin: 20px 0; }
+    button { padding: 10px 20px; background: #4F46E5; color: white; border: none; cursor: pointer; border-radius: 5px; }
+    input { padding: 8px; margin: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Favicon 빠른 생성기</h1>
+  <p>이 페이지에서 간단한 favicon을 생성할 수 있습니다.</p>
+  
+  <canvas id="faviconCanvas" width="64" height="64" class="canvas"></canvas>
+  
+  <div>
+    <label>텍스트: <input type="text" id="text" value="SNT" maxlength="3"></label><br>
+    <label>배경색: <input type="color" id="bgColor" value="#4F46E5"></label><br>
+    <label>텍스트색: <input type="color" id="textColor" value="#ffffff"></label><br>
+    <button onclick="generateFavicon()">Favicon 생성 및 다운로드</button>
+  </div>
+  
+  <script>
+    function generateFavicon() {
+      const canvas = document.getElementById('faviconCanvas');
+      const ctx = canvas.getContext('2d');
+      const text = document.getElementById('text').value;
+      const bgColor = document.getElementById('bgColor').value;
+      const textColor = document.getElementById('textColor').value;
+      
+      // 배경 그리기
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(0, 0, 64, 64);
+      
+      // 텍스트 그리기
+      ctx.fillStyle = textColor;
+      ctx.font = 'bold 32px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 32, 32);
+      
+      // 다운로드
+      canvas.toBlob(function(blob) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'favicon-64x64.png';
+        a.click();
+        URL.revokeObjectURL(url);
+        alert('favicon-64x64.png 파일이 다운로드되었습니다!\n이 파일을 assets 폴더에 넣고 이름을 favicon-32x32.png, favicon-16x16.png 등으로 복사하세요.');
+      });
+    }
+    
+    // 초기 생성
+    window.onload = function() {
+      generateFavicon();
+    };
+  </script>
+</body>
+</html>
+

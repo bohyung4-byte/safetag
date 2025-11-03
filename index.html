@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Safe Name TAG - NFC/QR 기반 분실 방지 태그 및 디지털 선불카드 회원증 플랫폼">
+  <meta name="keywords" content="Safe Name TAG, NFC 태그, 분실 방지, 디지털 회원증, 선불카드">
+  
+  <title>Safe Name TAG | (주)세이프태그</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" onerror="this.style.display='none'">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" onerror="this.style.display='none'">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" onerror="this.style.display='none'">
+  <!-- Fallback: SVG가 안 될 때를 위한 기본 아이콘 -->
+  <link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%234F46E5'/%3E%3Cpath d='M35 50l10 10 20-20' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="manifest" href="assets/site.webmanifest">
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="header">
+    <nav class="nav container">
+      <div class="nav__brand">
+        <a href="#home" class="logo">
+          <div class="logo__icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="8" y="8" width="32" height="32" rx="8" fill="url(#logoGradient)"/>
+              <path d="M24 16v16M16 24h16" stroke="white" stroke-width="3" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#4F46E5;stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:1" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="logo__text">Safe Name TAG</span>
+        </a>
+      </div>
+      
+      <button class="nav__toggle" id="nav-toggle" aria-label="메뉴">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#home" class="nav__link">홈</a></li>
+        <li><a href="#features" class="nav__link">기능</a></li>
+        <li><a href="#process" class="nav__link">T3 프로세스</a></li>
+        <li><a href="#platform" class="nav__link">플랫폼</a></li>
+        <li><a href="#solutions" class="nav__link">솔루션</a></li>
+        <li><a href="#signup" class="nav__link">회원가입</a></li>
+        <li><a href="admin.html" class="nav__link">관리</a></li>
+        <li><a href="#contact" class="nav__link nav__link--cta">문의하기</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero__background">
+      <img src="nfc.png" alt="NFC" class="hero__bg-image" onerror="this.onerror=null; this.src='nfc.jpg'; this.onerror=function(){this.style.display='none';}">
+      <img src="nfc11.jpg" alt="NFC" class="hero__bg-image hero__bg-image--overlay" onerror="this.onerror=null; this.src='nfc11.png'; this.onerror=function(){this.style.display='none';}">
+      <div class="hero__gradient"></div>
+      <div class="hero__pattern"></div>
+    </div>
+    <div class="hero__content container">
+      <div class="hero__text">
+        <h1 class="hero__title">
+          <span class="hero__title-main">Safe Name TAG</span>
+          <span class="hero__title-sub">더 많은 기능, 확장성 & 활용성</span>
+        </h1>
+        <p class="hero__description">
+          NFC/QR 기반 분실 방지 태그부터 디지털 선불카드 회원증까지<br>
+          하나의 혁신적인 플랫폼으로 모든 것을 연결합니다
+        </p>
+        <div class="hero__actions">
+          <a href="#features" class="btn btn--primary">
+            기능 알아보기
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#contact" class="btn btn--secondary">
+            문의하기
+          </a>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__card hero__card--floating">
+          <div class="hero__card-icon">📱</div>
+          <div class="hero__card-text">NFC 원터치</div>
+        </div>
+        <div class="hero__card hero__card--floating-delay">
+          <div class="hero__card-icon">💳</div>
+          <div class="hero__card-text">디지털 회원증</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="container">
+      <!-- Feature 1: NFC 원터치 인식 -->
+      <div class="feature-item">
+        <div class="feature-item__image">
+          <img src="nfc1.png" alt="잃어버린 물건, NFC/QR로 한 번에 찾기" class="feature-item__real-image" onerror="this.onerror=null; this.src='nfc1.jpg'; this.onerror=function(){this.style.display='none'; this.parentElement.style.background='var(--gradient-primary)'; this.parentElement.style.minHeight='400px';}">
+        </div>
+        <div class="feature-item__content">
+          <div class="feature-item__icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="12" y="20" width="40" height="24" rx="4" stroke="currentColor" stroke-width="2"/>
+              <path d="M24 28l8 8 16-16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2 class="feature-item__title">NFC 원터치 인식: 즉시 연결 & 간편함</h2>
+          <p class="feature-item__description">
+            Safe Name TAG는 <strong>NFC 원터치 인식</strong>과 <strong>QR코드 스캔</strong>으로 분실물의 소유자를 즉시 찾아줍니다. 복잡한 절차 없이, <strong>누구나 쉽고 빠르게</strong> 연결될 수 있는 가장 직관적인 솔루션입니다.
+          </p>
+          <p class="feature-item__headline">잃어버린 물건, NFC/QR로 한 번에 찾기</p>
+          <a href="https://bohyung.my.canva.site/dag29ui70kc" target="_blank" rel="noopener noreferrer" class="feature-item__link">
+            <span>자세히 알아보기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Feature 2: 선불카드 회원증 -->
+      <div class="feature-item feature-item--reverse">
+        <div class="feature-item__image">
+          <img src="nfc8.jpeg" alt="회원 모집의 혁신: 디지털 선불카드 회원증" class="feature-item__real-image" onerror="this.onerror=null; this.src='nfc8.jpg'; this.onerror=function(){this.onerror=null; this.src='nfc8.png'; this.onerror=function(){this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #7C3AED 0%, #EC4899 100%)'; this.parentElement.style.minHeight='400px';}}">
+        </div>
+        <div class="feature-item__content">
+          <div class="feature-item__icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="16" width="48" height="32" rx="4" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 28h24M20 36h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2 class="feature-item__title">선불카드 회원증: 간편한 가입, 확장된 혜택</h2>
+          <p class="feature-item__description">
+            기존 앱 설치 및 복잡한 가입 절차는 이제 그만! Safe Name TAG 선불카드는 NFC/QR 스캔만으로 <strong>간편하게 회원 등록</strong>이 가능하며, 디지털 회원증으로 전환되어 다양한 <strong>정책 및 복지 혜택</strong>을 누릴 수 있습니다.
+          </p>
+          <p class="feature-item__headline">회원 모집의 혁신: 디지털 선불카드 회원증</p>
+          <a href="https://bohyung.my.canva.site/safe12taag" target="_blank" rel="noopener noreferrer" class="feature-item__link">
+            <span>자세히 알아보기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- T3 Process Section -->
+  <section id="process" class="process">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Innovation Process</span>
+        <h2 class="section-title">기관/단체를 위한 혁신적인 정책 확산 플랫폼</h2>
+        <p class="section-description">
+          (주)세이프태그는 기관/단체가 정책, 복지, 관광, ESG 등 <strong>다양한 리워드를 신속하게 확산</strong>시킬 수 있는 혁신적인 3단계 구조를 제공합니다.
+        </p>
+      </div>
+
+      <div class="process__steps">
+        <!-- Step 1: Touch -->
+        <div class="process-step">
+          <div class="process-step__image">
+            <img src="nfc9.png" alt="01 Touch 쉬운 접촉, 빠른 확산" class="process-step__real-image" onerror="this.onerror=null; this.src='nfc9.jpg'; this.onerror=function(){this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #10B981 0%, #059669 100%)'; this.parentElement.style.minHeight='400px';}">
+          </div>
+          <div class="process-step__content">
+            <div class="process-step__number">01</div>
+            <div class="process-step__icon">Touch</div>
+            <h3 class="process-step__title">쉬운 접촉, 빠른 확산</h3>
+            <p class="process-step__description">
+              <strong>카드 배포 = 회원 등록</strong>의 혁신. 무기명 선불카드를 통한 간편 등록으로 <strong>단기간에 폭발적인 회원 확보</strong>가 가능하며, 정책의 도달률을 극대화합니다.
+            </p>
+            <a href="https://bohyung.my.canva.site/dag3jn-9vfe" target="_blank" rel="noopener noreferrer" class="process-step__link">
+              <span>자세히 알아보기</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Step 2: Transform -->
+        <div class="process-step process-step--reverse">
+          <div class="process-step__image">
+            <img src="nfc7.jpeg" alt="02 Transform 개인 맞춤 혜택, 가치 있는 변화" class="process-step__real-image" onerror="this.onerror=null; this.src='nfc7.jpg'; this.onerror=function(){this.onerror=null; this.src='nfc7.png'; this.onerror=function(){this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #F59E0B 0%, #D97706 100%)'; this.parentElement.style.minHeight='400px';}}">
+          </div>
+          <div class="process-step__content">
+            <div class="process-step__number">02</div>
+            <div class="process-step__icon">Transform</div>
+                  <h3 class="process-step__title">개인 맞춤 혜택, 가치 있는 변화</h3>
+                  <p class="process-step__description">
+                    <strong>자동 Rule Set 적용</strong>으로 연령대, 관심사, 지역 등 개인 선택 정보를 기반으로 <strong>맞춤형 혜택</strong>을 제공합니다. 협회, 단체, 관광 패스, 기업 복지몰 등 다양한 기관의 니즈를 충족시킵니다.
+                  </p>
+                  <a href="https://bohyung.my.canva.site/dagtrmmkx4a" target="_blank" rel="noopener noreferrer" class="process-step__link">
+              <span>자세히 알아보기</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Step 3: Thrive -->
+        <div class="process-step">
+          <div class="process-step__image">
+            <img src="nfc6.png" alt="03 Thrive 선순환 구조, 지속 가능한 성장" class="process-step__real-image" onerror="this.onerror=null; this.src='nfc6.jpg'; this.onerror=function(){this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #3B82F6 0%, #2563EB 100%)'; this.parentElement.style.minHeight='400px';}">
+          </div>
+          <div class="process-step__content">
+            <div class="process-step__number">03</div>
+            <div class="process-step__icon">Thrive</div>
+                  <h3 class="process-step__title">선순환 구조, 지속 가능한 성장</h3>
+                  <p class="process-step__description">
+                    단순 지급형 정책에서 <strong>맞춤형, 성과 기반 정책으로 진화</strong>합니다. 개인의 참여가 많을수록 혜택과 가치가 함께 커지는 <strong>선순환 구조</strong>를 통해 사회적 가치를 실현하고 장기적인 성장을 도모합니다.
+                  </p>
+                  <a href="https://bohyung.my.canva.site/nfc3" target="_blank" rel="noopener noreferrer" class="process-step__link">
+              <span>자세히 알아보기</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform Section -->
+  <section id="platform" class="platform">
+    <div class="container">
+      <div class="platform__content">
+        <div class="platform__text">
+          <span class="section-label">Platform</span>
+          <h2 class="section-title">하나의 카드로 글로벌 정책을 연결하는<br>강력한 플랫폼</h2>
+          <p class="platform__description">
+            (주)세이프태그의 선불카드 기반 회원증 플랫폼은 복지, 관광, 환경, 교육 등 <strong>다양한 글로벌 정책에 연계</strong>될 수 있는 강력한 생태계를 구축합니다. 빠르고 효과적인 정책 실현을 통해 사회적 영향력을 극대화합니다.
+          </p>
+        </div>
+        <div class="platform__visual">
+          <div class="platform__image">
+            <img src="nfc12.png" alt="플랫폼 이미지" class="platform__real-image" onerror="handlePlatformImageError(this)">
+            <div class="platform__image-placeholder" style="display: none;">
+              <svg viewBox="0 0 400 300" fill="none">
+                <rect x="150" y="100" width="100" height="60" rx="8" fill="url(#platformCard)"/>
+                <circle cx="200" cy="130" r="15" fill="white" opacity="0.3"/>
+                <path d="M80 180l30-30 30 30-30 30z" stroke="url(#platformCard)" stroke-width="2" fill="none"/>
+                <path d="M290 180l30-30 30 30-30 30z" stroke="url(#platformCard)" stroke-width="2" fill="none"/>
+                <path d="M80 180l120 0" stroke="url(#platformCard)" stroke-width="2" stroke-dasharray="5,5"/>
+                <path d="M290 180l120 0" stroke="url(#platformCard)" stroke-width="2" stroke-dasharray="5,5"/>
+                <defs>
+                  <linearGradient id="platformCard" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#4F46E5;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:1" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions Section -->
+  <section id="solutions" class="solutions">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Solutions</span>
+        <h2 class="section-title">(주)세이프태그의 다양한 솔루션을<br>만나보세요</h2>
+      </div>
+      
+      <div class="solutions__grid">
+        <a href="https://bohyung.co.kr/?comp_compsid=ud3423526990&smode=impin&prfcode=CSTPRyn1007&stat_a=ud&stat_b=udh1005" target="_blank" rel="noopener noreferrer" class="solution-card">
+          <div class="solution-card__icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="12" y="16" width="40" height="32" rx="4" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 28h24M20 36h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="solution-card__title">디지털 회원증</h3>
+          <span class="solution-card__link">
+            자세히 알아보기
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </span>
+        </a>
+
+        <a href="https://thankscall.com/check/?qrcode=A23000012046100" target="_blank" rel="noopener noreferrer" class="solution-card">
+          <div class="solution-card__icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="16" y="12" width="32" height="40" rx="4" stroke="currentColor" stroke-width="2"/>
+              <circle cx="32" cy="28" r="6" fill="currentColor" opacity="0.3"/>
+              <path d="M24 40h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="solution-card__title">MY 키오스크</h3>
+          <span class="solution-card__link">
+            자세히 알아보기
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </span>
+        </a>
+
+        <a href="https://bohyung.co.kr/?comp_compsid=Bc23000102875409" target="_blank" rel="noopener noreferrer" class="solution-card">
+          <div class="solution-card__icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M32 12L48 20v24l-16 8-16-8V20z" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M32 12v40M16 20l16 8 16-8" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="solution-card__title">승선/출입 관리 솔루션</h3>
+          <span class="solution-card__link">
+            자세히 알아보기
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </span>
+        </a>
+
+        <a href="https://bohyung.co.kr/?comp_compsid=bgg10102&smode=impin&lostcode=CSTPR400005j" target="_blank" rel="noopener noreferrer" class="solution-card">
+          <div class="solution-card__icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M32 16l16 16-16 16-16-16z" stroke="currentColor" stroke-width="2" fill="none"/>
+              <circle cx="32" cy="32" r="8" fill="currentColor" opacity="0.3"/>
+            </svg>
+          </div>
+          <h3 class="solution-card__title">지역/관광 카드</h3>
+          <span class="solution-card__link">
+            자세히 알아보기
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </span>
+        </a>
+
+        <a href="https://bohyung.co.kr/?comp_compsid=ao23002243270154" target="_blank" rel="noopener noreferrer" class="solution-card">
+          <div class="solution-card__icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="14" y="18" width="36" height="28" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 26h24M20 32h20M20 38h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="solution-card__title">진료 신청</h3>
+          <span class="solution-card__link">
+            자세히 알아보기
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signup Section -->
+  <section id="signup" class="signup">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Sign Up</span>
+        <h2 class="section-title">회원 가입</h2>
+        <p class="section-description">
+          Safe Name TAG 서비스를 이용하시려면<br>
+          간단한 정보만 입력해주세요
+        </p>
+      </div>
+      
+      <div class="signup__content">
+        <form class="signup__form" id="signup-form">
+          <div class="form-group">
+            <label for="signup-name">이름 *</label>
+            <input type="text" id="signup-name" name="name" required placeholder="홍길동">
+          </div>
+          <div class="form-group">
+            <label for="signup-phone">휴대폰 번호 *</label>
+            <input type="tel" id="signup-phone" name="phone" required placeholder="010-1234-5678" autocomplete="tel-national" inputmode="numeric" pattern="[0-9-]+" maxlength="13">
+          </div>
+          <div class="form-group">
+            <label for="signup-company">회사/단체명</label>
+            <input type="text" id="signup-company" name="company" placeholder="(선택사항)">
+          </div>
+          <button type="submit" class="btn btn--primary btn--block">
+            회원 가입하기
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+              <circle cx="8.5" cy="7" r="4"/>
+              <path d="M20 8v6M23 11l-3-3-3 3"/>
+            </svg>
+          </button>
+        </form>
+        
+        <!-- 회원 목록은 관리자(admin.html)에서만 확인 가능합니다 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="contact__content">
+        <div class="contact__text">
+          <span class="section-label">Contact</span>
+          <h2 class="section-title">함께 성장할<br>프로젝트를 시작하세요</h2>
+          <p class="contact__description">
+            Safe Name TAG와 함께 혁신적인 솔루션을 구축하고 싶으시다면<br>
+            언제든지 연락주세요. 빠르게 답변드리겠습니다.
+          </p>
+        </div>
+        
+        <form class="contact__form" id="contact-form">
+          <div class="form-group">
+            <label for="name">이름</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">이메일</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="message">문의 내용</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block">
+            문의하기
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__content">
+        <div class="footer__brand">
+          <a href="#home" class="logo">
+            <div class="logo__icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect x="8" y="8" width="32" height="32" rx="8" fill="url(#footerGradient)"/>
+                <path d="M24 16v16M16 24h16" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="footerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#4F46E5;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:1" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="logo__text">Safe Name TAG</span>
+          </a>
+          <p class="footer__description">(주)세이프태그<br>NFC/QR 기반 혁신 플랫폼</p>
+        </div>
+        
+        <div class="footer__links">
+          <h4 class="footer__title">빠른 링크</h4>
+          <ul>
+            <li><a href="#home">홈</a></li>
+            <li><a href="#features">기능</a></li>
+            <li><a href="#process">T3 프로세스</a></li>
+            <li><a href="#platform">플랫폼</a></li>
+            <li><a href="#solutions">솔루션</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer__company">
+          <h4 class="footer__title">회사 정보</h4>
+          <p class="footer__info">(주)세이프태그</p>
+          <p class="footer__info">서울특별시 구로구 구로중앙로 18길 5, 307호</p>
+          <div class="footer__social">
+            <h4 class="footer__title" style="margin-top: var(--spacing-lg);">연락처</h4>
+            <a href="mailto:boicc@daum.net" class="footer__info" style="display: block; color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: color var(--transition-fast);">
+              이메일: boicc@daum.net
+            </a>
+            <a href="tel:+821023371138" class="footer__info" style="display: block; color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: color var(--transition-fast);">
+              전화: 010-2337-1138
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer__bottom">
+        <p>&copy; 2024 (주)세이프태그. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

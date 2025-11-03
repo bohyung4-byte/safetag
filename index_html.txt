@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>내 첫 웹페이지</title>
+  </head>
+  <body>
+    <h1>안녕하세요!</h1>
+    <p>HTML 공부를 시작했어요 🎉</p>
+    <p>이건 <b>굵게</b> 쓰는 법이고, <i>이건 기울임</i>이에요.</p>
+  </body>
+</html>

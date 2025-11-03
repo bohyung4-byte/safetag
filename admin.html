@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Safe Name TAG 회원 관리 페이지">
+  
+  <title>관리자 페이지 | Safe Name TAG</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" onerror="this.style.display='none'">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" onerror="this.style.display='none'">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" onerror="this.style.display='none'">
+  <!-- Fallback: SVG가 안 될 때를 위한 기본 아이콘 -->
+  <link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%234F46E5'/%3E%3Cpath d='M35 50l10 10 20-20' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* 관리자 페이지 전용 스타일 */
+    .admin-header {
+      background: var(--gradient-primary);
+      color: white;
+      padding: var(--spacing-2xl) 0;
+      margin-bottom: var(--spacing-3xl);
+    }
+    
+    .admin-header__content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--spacing-md);
+      text-align: center;
+    }
+    
+    @media (min-width: 768px) {
+      .admin-header__content {
+        padding: 0 var(--spacing-xl);
+      }
+    }
+    
+    .admin-header__title {
+      font-size: clamp(var(--font-size-3xl), 4vw, var(--font-size-5xl));
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-sm);
+    }
+    
+    .admin-header__subtitle {
+      font-size: var(--font-size-lg);
+      opacity: 0.9;
+    }
+    
+    .admin-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 var(--spacing-md);
+    }
+    
+    @media (min-width: 768px) {
+      .admin-content {
+        padding: 0 var(--spacing-xl);
+      }
+    }
+    
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-3xl);
+    }
+    
+    .stat-card {
+      background: var(--color-bg-secondary);
+      padding: var(--spacing-xl);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--color-border-light);
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    
+    .stat-card__number {
+      font-size: var(--font-size-4xl);
+      font-weight: var(--font-weight-bold);
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: var(--spacing-xs);
+    }
+    
+    .stat-card__label {
+      font-size: var(--font-size-base);
+      color: var(--color-text-secondary);
+      font-weight: var(--font-weight-medium);
+    }
+    
+    .admin-section {
+      background: var(--color-bg-secondary);
+      padding: var(--spacing-2xl);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--color-border-light);
+      margin-bottom: var(--spacing-3xl);
+    }
+    
+    .admin-section__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-xl);
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+    }
+    
+    .admin-section__title {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text);
+    }
+    
+    .admin-actions {
+      display: flex;
+      gap: var(--spacing-md);
+      flex-wrap: wrap;
+    }
+    
+    .members-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow-x: auto;
+      display: block;
+    }
+    
+    @media (min-width: 768px) {
+      .members-table {
+        display: table;
+      }
+    }
+    
+    .members-table thead {
+      background: var(--color-bg);
+      border-bottom: 2px solid var(--color-border);
+    }
+    
+    .members-table th,
+    .members-table td {
+      padding: var(--spacing-md);
+      text-align: left;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+    
+    .members-table th {
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text);
+      font-size: var(--font-size-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .members-table td {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-base);
+    }
+    
+    .members-table tbody tr {
+      transition: background var(--transition-fast);
+    }
+    
+    .members-table tbody tr:hover {
+      background: var(--color-bg);
+    }
+    
+    .member-email {
+      color: var(--color-primary);
+      font-weight: var(--font-weight-medium);
+    }
+    
+    .member-company {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-light);
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: var(--spacing-3xl);
+      color: var(--color-text-secondary);
+    }
+    
+    .empty-state__icon {
+      font-size: 4rem;
+      margin-bottom: var(--spacing-md);
+      opacity: 0.5;
+    }
+    
+    .empty-state__text {
+      font-size: var(--font-size-lg);
+      margin-bottom: var(--spacing-sm);
+    }
+    
+    .btn--danger {
+      background: #EF4444;
+      color: white;
+    }
+    
+    .btn--danger:hover {
+      background: #DC2626;
+    }
+    
+    .btn--small {
+      padding: var(--spacing-xs) var(--spacing-md);
+      font-size: var(--font-size-sm);
+      min-height: auto;
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      color: var(--color-primary);
+      font-weight: var(--font-weight-medium);
+      margin-bottom: var(--spacing-xl);
+      transition: gap var(--transition-fast);
+    }
+    
+    .back-link:hover {
+      gap: var(--spacing-sm);
+    }
+    
+    /* 비밀번호 화면 스타일 */
+    #password-screen input {
+      width: 100%;
+      padding: 0.875rem;
+      border: 2px solid #E5E7EB;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    
+    #password-screen input:focus {
+      outline: none;
+      border-color: #4F46E5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+    
+    #password-screen button:active {
+      transform: scale(0.98);
+    }
+    
+    .logout-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      padding: var(--spacing-xs) var(--spacing-md);
+      background: rgba(239, 68, 68, 0.1);
+      color: #EF4444;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    
+    .logout-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+    }
+    
+    /* 문의 카드 스타일 */
+    .inquiry-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-primary);
+    }
+    
+    @media (max-width: 767px) {
+      .members-table {
+        font-size: var(--font-size-sm);
+      }
+      
+      .members-table th,
+      .members-table td {
+        padding: var(--spacing-sm);
+      }
+      
+      .admin-section {
+        padding: var(--spacing-lg);
+      }
+      
+      .admin-actions {
+        width: 100%;
+      }
+      
+      .admin-actions .btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Admin Header -->
+  <div class="admin-header">
+    <div class="admin-header__content">
+      <h1 class="admin-header__title">회원 관리 페이지</h1>
+      <p class="admin-header__subtitle">가입된 회원 정보를 확인하고 관리할 수 있습니다</p>
+    </div>
+  </div>
+
+  <!-- Admin Content -->
+  <div class="admin-content">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-xl); flex-wrap: wrap; gap: var(--spacing-md);">
+      <a href="index.html" class="back-link" style="margin-bottom: 0;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        <span>메인 페이지로 돌아가기</span>
+      </a>
+      <button type="button" class="logout-btn" id="logout-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
+        </svg>
+        <span>로그아웃</span>
+      </button>
+    </div>
+
+    <!-- 통계 카드 -->
+    <div class="admin-stats">
+      <div class="stat-card">
+        <div class="stat-card__number" id="total-members">0</div>
+        <div class="stat-card__label">전체 회원 수</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__number" id="today-members">0</div>
+        <div class="stat-card__label">오늘 가입</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__number" id="thisweek-members">0</div>
+        <div class="stat-card__label">이번 주 가입</div>
+      </div>
+    </div>
+
+    <!-- 통계 업데이트 -->
+    <div class="admin-stats" style="margin-bottom: var(--spacing-3xl);">
+      <div class="stat-card">
+        <div class="stat-card__number" id="total-inquiries">0</div>
+        <div class="stat-card__label">전체 문의 수</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__number" id="today-inquiries">0</div>
+        <div class="stat-card__label">오늘 문의</div>
+      </div>
+    </div>
+
+    <!-- 문의 목록 -->
+    <div class="admin-section" style="margin-bottom: var(--spacing-3xl);">
+      <div class="admin-section__header">
+        <h2 class="admin-section__title">문의 목록</h2>
+        <div class="admin-actions">
+          <button type="button" class="btn btn--secondary btn--small" id="refresh-inquiries-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12a9 9 0 11-9-9c2.12 0 4.07.74 5.6 2M21 12v4M21 12h-4"/>
+            </svg>
+            새로고침
+          </button>
+          <button type="button" class="btn btn--danger btn--small" id="clear-all-inquiries-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+            </svg>
+            전체 삭제
+          </button>
+          <button type="button" class="btn btn--primary btn--small" id="export-inquiries-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            내보내기
+          </button>
+        </div>
+      </div>
+
+      <div id="inquiries-container">
+        <div class="empty-state" id="empty-inquiries" style="display: none;">
+          <div class="empty-state__icon">📧</div>
+          <div class="empty-state__text">받은 문의가 없습니다</div>
+          <p>문의하기 폼으로 받은 메시지가 여기에 표시됩니다.</p>
+        </div>
+
+        <div class="inquiries-list" id="inquiries-list" style="display: none;">
+          <!-- 문의 목록이 여기에 동적으로 추가됩니다 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 회원 목록 -->
+    <div class="admin-section">
+      <div class="admin-section__header">
+        <h2 class="admin-section__title">회원 목록</h2>
+        <div class="admin-actions">
+          <button type="button" class="btn btn--secondary btn--small" id="refresh-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12a9 9 0 11-9-9c2.12 0 4.07.74 5.6 2M21 12v4M21 12h-4"/>
+            </svg>
+            새로고침
+          </button>
+          <button type="button" class="btn btn--danger btn--small" id="clear-all-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+            </svg>
+            전체 삭제
+          </button>
+          <button type="button" class="btn btn--primary btn--small" id="export-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            내보내기
+          </button>
+        </div>
+      </div>
+
+      <div id="members-container">
+        <!-- 회원 목록이 여기에 표시됩니다 -->
+        <div class="empty-state" id="empty-state" style="display: none;">
+          <div class="empty-state__icon">👤</div>
+          <div class="empty-state__text">가입된 회원이 없습니다</div>
+          <p>회원 가입을 하시면 여기에 표시됩니다.</p>
+        </div>
+
+        <div class="members-table-wrapper" id="table-wrapper" style="display: none;">
+          <table class="members-table">
+            <thead>
+              <tr>
+                <th>번호</th>
+                <th>이름</th>
+                <th>휴대폰번호</th>
+                <th>회사/단체</th>
+                <th>가입일</th>
+                <th>관리</th>
+              </tr>
+            </thead>
+            <tbody id="members-tbody">
+              <!-- 회원 데이터가 여기에 동적으로 추가됩니다 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 비밀번호 입력 화면 -->
+  <div id="password-screen" style="display: none;">
+    <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 10000; display: flex; align-items: center; justify-content: center;">
+      <div style="background: white; padding: 3rem; border-radius: 1.5rem; max-width: 400px; width: 90%; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+        <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; text-align: center; color: #1F2937;">관리자 인증</h2>
+        <p style="color: #6B7280; margin-bottom: 2rem; text-align: center; font-size: 0.875rem;">관리 페이지에 접근하기 위해 비밀번호를 입력해주세요</p>
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: #1F2937;">비밀번호</label>
+          <input type="password" id="admin-password" placeholder="비밀번호 입력" style="width: 100%; padding: 0.875rem; border: 2px solid #E5E7EB; border-radius: 0.5rem; font-size: 1rem; transition: border-color 0.2s;">
+          <div id="password-error" style="color: #EF4444; font-size: 0.875rem; margin-top: 0.5rem; display: none;">비밀번호가 일치하지 않습니다</div>
+        </div>
+        <button type="button" id="password-submit" style="width: 100%; padding: 0.875rem; background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%); color: white; border: none; border-radius: 9999px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: transform 0.2s;">
+          확인
+        </button>
+        <p style="text-align: center; margin-top: 1.5rem; font-size: 0.75rem; color: #9CA3AF;">
+          기본 비밀번호: <strong>admin123</strong><br>
+          (admin.html 파일에서 변경 가능)
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================
+       관리자 페이지 - 비밀번호 보호
+       ======================================== */
+    (function() {
+      'use strict';
+      
+      // ⚠️ 여기서 비밀번호를 변경하세요!
+      const ADMIN_PASSWORD = 'admin123';
+      
+      const passwordScreen = document.getElementById('password-screen');
+      const adminContent = document.querySelector('.admin-content');
+      const adminHeader = document.querySelector('.admin-header');
+      const passwordInput = document.getElementById('admin-password');
+      const passwordSubmit = document.getElementById('password-submit');
+      const passwordError = document.getElementById('password-error');
+      
+      // 세션 확인 (페이지 새로고침 시 다시 입력하지 않도록)
+      const isAuthenticated = sessionStorage.getItem('admin-authenticated') === 'true';
+      
+      function checkAuth() {
+        if (!isAuthenticated) {
+          // 비밀번호 화면 표시
+          passwordScreen.style.display = 'block';
+          adminContent.style.display = 'none';
+          adminHeader.style.display = 'none';
+          
+          // 비밀번호 입력창 포커스
+          setTimeout(() => {
+            passwordInput.focus();
+          }, 100);
+        } else {
+          // 이미 인증됨 - 관리 페이지 표시
+          passwordScreen.style.display = 'none';
+          adminContent.style.display = 'block';
+          adminHeader.style.display = 'block';
+        }
+      }
+      
+      function authenticate(password) {
+        if (password === ADMIN_PASSWORD) {
+          // 인증 성공
+          sessionStorage.setItem('admin-authenticated', 'true');
+          passwordScreen.style.display = 'none';
+          adminContent.style.display = 'block';
+          adminHeader.style.display = 'block';
+          passwordError.style.display = 'none';
+          return true;
+        } else {
+          // 인증 실패
+          passwordError.style.display = 'block';
+          passwordInput.value = '';
+          passwordInput.focus();
+          return false;
+        }
+      }
+      
+      // 비밀번호 제출
+      if (passwordSubmit) {
+        passwordSubmit.addEventListener('click', function() {
+          const password = passwordInput.value.trim();
+          if (password) {
+            authenticate(password);
+          }
+        });
+      }
+      
+      // Enter 키로 제출
+      if (passwordInput) {
+        passwordInput.addEventListener('keypress', function(e) {
+          if (e.key === 'Enter') {
+            const password = passwordInput.value.trim();
+            if (password) {
+              authenticate(password);
+            }
+          }
+        });
+      }
+      
+      // 초기 인증 확인
+      checkAuth();
+    })();
+
+    /* ========================================
+       관리자 페이지 - 문의 목록 관리
+       ======================================== */
+    (function() {
+      'use strict';
+
+      // 비밀번호 인증 후에만 실행
+      if (sessionStorage.getItem('admin-authenticated') !== 'true') {
+        return;
+      }
+
+      const totalInquiriesEl = document.getElementById('total-inquiries');
+      const todayInquiriesEl = document.getElementById('today-inquiries');
+      const inquiriesList = document.getElementById('inquiries-list');
+      const emptyInquiries = document.getElementById('empty-inquiries');
+      const refreshInquiriesBtn = document.getElementById('refresh-inquiries-btn');
+      const clearAllInquiriesBtn = document.getElementById('clear-all-inquiries-btn');
+      const exportInquiriesBtn = document.getElementById('export-inquiries-btn');
+
+      // 문의 목록 불러오기
+      function loadInquiries() {
+        const savedInquiries = localStorage.getItem('safename-inquiries');
+        const inquiries = savedInquiries ? JSON.parse(savedInquiries) : [];
+        
+        displayInquiries(inquiries);
+        updateInquiryStats(inquiries);
+        return inquiries;
+      }
+
+      // 문의 통계 업데이트
+      function updateInquiryStats(inquiries) {
+        totalInquiriesEl.textContent = inquiries.length;
+        
+        const today = new Date().toDateString();
+        const todayCount = inquiries.filter(i => {
+          const inquiryDate = new Date(i.date || new Date()).toDateString();
+          return inquiryDate === today;
+        }).length;
+        todayInquiriesEl.textContent = todayCount;
+      }
+
+      // 문의 목록 표시
+      function displayInquiries(inquiries) {
+        if (inquiries.length === 0) {
+          emptyInquiries.style.display = 'block';
+          inquiriesList.style.display = 'none';
+          return;
+        }
+
+        emptyInquiries.style.display = 'none';
+        inquiriesList.style.display = 'block';
+        
+        // 최신순으로 정렬
+        const sortedInquiries = [...inquiries].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        
+        inquiriesList.innerHTML = '';
+
+        sortedInquiries.forEach((inquiry, index) => {
+          const inquiryCard = document.createElement('div');
+          inquiryCard.className = 'inquiry-card';
+          inquiryCard.style.cssText = 'background: var(--color-bg-secondary); padding: var(--spacing-lg); border-radius: var(--radius-lg); border: 1px solid var(--color-border-light); margin-bottom: var(--spacing-md); transition: all var(--transition-base);';
+          inquiryCard.style.boxShadow = 'var(--shadow-sm)';
+          
+          inquiryCard.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--spacing-sm); flex-wrap: wrap; gap: var(--spacing-sm);">
+              <div>
+                <div style="font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); color: var(--color-text); margin-bottom: var(--spacing-xs);">
+                  ${escapeHtml(inquiry.name)} <span style="color: var(--color-text-secondary); font-weight: normal; font-size: var(--font-size-sm);">#${sortedInquiries.length - index}</span>
+                </div>
+                <div style="font-size: var(--font-size-sm); color: var(--color-primary); font-weight: var(--font-weight-medium);">
+                  ${escapeHtml(inquiry.email)}
+                </div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: var(--font-size-xs); color: var(--color-text-light); margin-bottom: var(--spacing-xs);">
+                  ${inquiry.date || '날짜 없음'}
+                </div>
+                <button type="button" class="btn btn--secondary btn--small delete-inquiry" data-index="${index}" style="margin-top: var(--spacing-xs);">
+                  삭제
+                </button>
+              </div>
+            </div>
+            <div style="background: var(--color-bg); padding: var(--spacing-md); border-radius: var(--radius-md); margin-top: var(--spacing-sm); border-left: 3px solid var(--color-primary);">
+              <div style="font-size: var(--font-size-sm); color: var(--color-text-secondary); white-space: pre-wrap; line-height: 1.7;">
+                ${escapeHtml(inquiry.message)}
+              </div>
+            </div>
+          `;
+          inquiriesList.appendChild(inquiryCard);
+        });
+
+        // 삭제 버튼 이벤트 추가
+        document.querySelectorAll('.delete-inquiry').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const index = parseInt(this.getAttribute('data-index'));
+            deleteInquiry(sortedInquiries[index].timestamp);
+          });
+        });
+      }
+
+      // 문의 삭제
+      function deleteInquiry(timestamp) {
+        if (!confirm('이 문의를 삭제하시겠습니까?')) {
+          return;
+        }
+
+        const savedInquiries = localStorage.getItem('safename-inquiries');
+        const inquiries = savedInquiries ? JSON.parse(savedInquiries) : [];
+        const filtered = inquiries.filter(i => i.timestamp !== timestamp);
+        
+        localStorage.setItem('safename-inquiries', JSON.stringify(filtered));
+        loadInquiries();
+        alert('문의가 삭제되었습니다.');
+      }
+
+      // 전체 삭제
+      if (clearAllInquiriesBtn) {
+        clearAllInquiriesBtn.addEventListener('click', function() {
+          if (!confirm('정말 모든 문의를 삭제하시겠습니까?\n이 작업은 되돌릴 수 없습니다.')) {
+            return;
+          }
+          
+          localStorage.removeItem('safename-inquiries');
+          loadInquiries();
+          alert('모든 문의가 삭제되었습니다.');
+        });
+      }
+
+      // 새로고침
+      if (refreshInquiriesBtn) {
+        refreshInquiriesBtn.addEventListener('click', function() {
+          loadInquiries();
+          alert('문의 목록이 새로고침되었습니다.');
+        });
+      }
+
+      // 내보내기 (CSV)
+      if (exportInquiriesBtn) {
+        exportInquiriesBtn.addEventListener('click', function() {
+          const savedInquiries = localStorage.getItem('safename-inquiries');
+          const inquiries = savedInquiries ? JSON.parse(savedInquiries) : [];
+          
+          if (inquiries.length === 0) {
+            alert('내보낼 문의가 없습니다.');
+            return;
+          }
+
+          // CSV 형식으로 변환
+          let csv = '번호,이름,이메일,문의내용,날짜\n';
+          inquiries.forEach((inquiry, index) => {
+            const message = inquiry.message.replace(/"/g, '""').replace(/\n/g, ' ');
+            csv += `${index + 1},"${inquiry.name}","${inquiry.email}","${message}","${inquiry.date || ''}"\n`;
+          });
+
+          // 다운로드
+          const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+          const link = document.createElement('a');
+          const url = URL.createObjectURL(blob);
+          link.setAttribute('href', url);
+          link.setAttribute('download', `문의목록_${new Date().toISOString().split('T')[0]}.csv`);
+          link.style.visibility = 'hidden';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          
+          alert('문의 목록이 CSV 파일로 다운로드되었습니다.');
+        });
+      }
+
+      // XSS 방지
+      function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      // 초기 로드
+      loadInquiries();
+
+      // 주기적으로 자동 새로고침 (5분마다)
+      setInterval(loadInquiries, 5 * 60 * 1000);
+    })();
+
+    /* ========================================
+       관리자 페이지 - 회원 관리 기능
+       ======================================== */
+    (function() {
+      'use strict';
+
+      // 비밀번호 인증 후에만 실행
+      if (sessionStorage.getItem('admin-authenticated') !== 'true') {
+        return;
+      }
+
+      const totalMembersEl = document.getElementById('total-members');
+      const todayMembersEl = document.getElementById('today-members');
+      const thisweekMembersEl = document.getElementById('thisweek-members');
+      const membersTbody = document.getElementById('members-tbody');
+      const emptyState = document.getElementById('empty-state');
+      const tableWrapper = document.getElementById('table-wrapper');
+      const refreshBtn = document.getElementById('refresh-btn');
+      const clearAllBtn = document.getElementById('clear-all-btn');
+      const exportBtn = document.getElementById('export-btn');
+
+      // 회원 목록 불러오기
+      function loadMembers() {
+        const savedMembers = localStorage.getItem('safename-members');
+        const members = savedMembers ? JSON.parse(savedMembers) : [];
+        
+        displayMembers(members);
+        updateStats(members);
+        return members;
+      }
+
+      // 통계 업데이트
+      function updateStats(members) {
+        totalMembersEl.textContent = members.length;
+        
+        const today = new Date().toDateString();
+        const todayCount = members.filter(m => {
+          const memberDate = new Date(m.date || new Date()).toDateString();
+          return memberDate === today;
+        }).length;
+        todayMembersEl.textContent = todayCount;
+        
+        const weekAgo = new Date();
+        weekAgo.setDate(weekAgo.getDate() - 7);
+        const weekCount = members.filter(m => {
+          const memberDate = new Date(m.date || new Date());
+          return memberDate >= weekAgo;
+        }).length;
+        thisweekMembersEl.textContent = weekCount;
+      }
+
+      // 회원 목록 표시
+      function displayMembers(members) {
+        if (members.length === 0) {
+          emptyState.style.display = 'block';
+          tableWrapper.style.display = 'none';
+          return;
+        }
+
+        emptyState.style.display = 'none';
+        tableWrapper.style.display = 'block';
+        
+        // 최신순으로 정렬 (timestamp가 있으면 timestamp 기준, 없으면 가입일 기준)
+        const sortedMembers = [...members].sort((a, b) => {
+          if (a.timestamp && b.timestamp) {
+            return b.timestamp - a.timestamp; // 최신순
+          }
+          return new Date(b.date || 0) - new Date(a.date || 0);
+        });
+        
+        membersTbody.innerHTML = '';
+
+        sortedMembers.forEach((member, index) => {
+          // 전화번호 포맷팅 (01012345678 -> 010-1234-5678)
+          const phoneFormatted = member.phone ? 
+            (member.phone.length === 11 ? 
+              member.phone.slice(0, 3) + '-' + member.phone.slice(3, 7) + '-' + member.phone.slice(7) : 
+              member.phone) : 
+            '번호 없음';
+          
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${index + 1}</td>
+            <td><strong>${escapeHtml(member.name)}</strong></td>
+            <td>${escapeHtml(phoneFormatted)}</td>
+            <td class="member-company">${member.company ? escapeHtml(member.company) : '-'}</td>
+            <td>${member.date || '알 수 없음'}</td>
+            <td>
+              <button type="button" class="btn btn--secondary btn--small delete-member" data-id="${member.id || ''}" data-phone="${escapeHtml(member.phone || '')}">
+                삭제
+              </button>
+            </td>
+          `;
+          membersTbody.appendChild(row);
+        });
+
+        // 삭제 버튼 이벤트 추가
+        document.querySelectorAll('.delete-member').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const memberId = this.getAttribute('data-id');
+            const phone = this.getAttribute('data-phone');
+            // ID가 있으면 ID로, 없으면 전화번호로 삭제 (하위 호환성)
+            deleteMember(memberId || phone);
+          });
+        });
+      }
+
+      // 회원 삭제
+      function deleteMember(identifier) {
+        if (!confirm('정말 이 회원을 삭제하시겠습니까?')) {
+          return;
+        }
+
+        const savedMembers = localStorage.getItem('safename-members');
+        const members = savedMembers ? JSON.parse(savedMembers) : [];
+        // ID가 있으면 ID로, 없으면 전화번호로 삭제 (하위 호환성)
+        const filtered = members.filter(m => {
+          if (identifier && m.id) {
+            return m.id !== identifier;
+          }
+          return m.phone !== identifier;
+        });
+        
+        localStorage.setItem('safename-members', JSON.stringify(filtered));
+        loadMembers();
+        alert('회원이 삭제되었습니다.');
+      }
+
+      // 전체 삭제
+      if (clearAllBtn) {
+        clearAllBtn.addEventListener('click', function() {
+          if (!confirm('정말 모든 회원 정보를 삭제하시겠습니까?\n이 작업은 되돌릴 수 없습니다.')) {
+            return;
+          }
+          
+          localStorage.removeItem('safename-members');
+          loadMembers();
+          alert('모든 회원 정보가 삭제되었습니다.');
+        });
+      }
+
+      // 새로고침
+      if (refreshBtn) {
+        refreshBtn.addEventListener('click', function() {
+          loadMembers();
+          alert('목록이 새로고침되었습니다.');
+        });
+      }
+
+      // 내보내기 (CSV)
+      if (exportBtn) {
+        exportBtn.addEventListener('click', function() {
+          const savedMembers = localStorage.getItem('safename-members');
+          const members = savedMembers ? JSON.parse(savedMembers) : [];
+          
+          if (members.length === 0) {
+            alert('내보낼 회원 정보가 없습니다.');
+            return;
+          }
+
+          // 최신순으로 정렬
+          const sortedMembers = [...members].sort((a, b) => {
+            if (a.timestamp && b.timestamp) {
+              return b.timestamp - a.timestamp;
+            }
+            return new Date(b.date || 0) - new Date(a.date || 0);
+          });
+          
+          // CSV 형식으로 변환
+          let csv = '번호,이름,휴대폰번호,회사/단체,가입일\n';
+          sortedMembers.forEach((member, index) => {
+            // 전화번호 포맷팅
+            const phoneFormatted = member.phone ? 
+              (member.phone.length === 11 ? 
+                member.phone.slice(0, 3) + '-' + member.phone.slice(3, 7) + '-' + member.phone.slice(7) : 
+                member.phone) : 
+              '';
+            csv += `${index + 1},"${member.name}","${phoneFormatted}","${member.company || ''}","${member.date || ''}"\n`;
+          });
+
+          // 다운로드
+          const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+          const link = document.createElement('a');
+          const url = URL.createObjectURL(blob);
+          link.setAttribute('href', url);
+          link.setAttribute('download', `회원목록_${new Date().toISOString().split('T')[0]}.csv`);
+          link.style.visibility = 'hidden';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          
+          alert('회원 목록이 CSV 파일로 다운로드되었습니다.');
+        });
+      }
+
+      // XSS 방지
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      // 초기 로드
+      loadMembers();
+
+      // 주기적으로 자동 새로고침 (5분마다)
+      setInterval(loadMembers, 5 * 60 * 1000);
+    })();
+    
+    /* ========================================
+       로그아웃 기능
+       ======================================== */
+    (function() {
+      'use strict';
+      
+      const logoutBtn = document.getElementById('logout-btn');
+      
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function() {
+          if (confirm('로그아웃 하시겠습니까?')) {
+            sessionStorage.removeItem('admin-authenticated');
+            location.reload();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+
